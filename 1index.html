@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background-color: #1a1a1a; color: #d4af37; font-family: 'Georgia', serif; text-align: center; margin: 0; padding: 50px; }
+        h1 { font-size: 2rem; }
+        #timer { display: flex; justify-content: center; gap: 20px; margin-top: 30px; }
+        .box { border: 1px solid #d4af37; padding: 20px; width: 80px; }
+        .val { font-size: 1.5rem; display: block; }
+    </style>
+</head>
+<body>
+    <h1>IL GRANDE GIORNO SI AVVICINA</h1>
+    <div id="timer">
+        <div class="box"><span class="val" id="days">0</span> GIORNI</div>
+        <div class="box"><span class="val" id="hours">0</span> ORE</div>
+        <div class="box"><span class="val" id="minutes">0</span> MINUTI</div>
+        <div class="box"><span class="val" id="seconds">0</span> SECONDI</div>
+    </div>
+
+    <script>
+        // Data impostata al 7 luglio 2026
+        const target = new Date("2026-07-07T00:00:00").getTime(); 
+        
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = target - now;
+            
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
